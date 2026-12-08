@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEF-Tech</title>
+<style>
+/* VOICE everyday: a personal engineering and endurance-sport site, calm and exact
+   IDEA a clear night in the Swiss Alps: what you see from a hut before an early start
+   PICTURE night photo: snow-capped ridges under a starry sky
+   COLOUR night blue for the hero and contact, white pages, Swiss red as the one sharp accent; night ground #0d1420
+   TYPE system sans (no external fonts, nothing loaded from third parties)
+   LAYOUT full-width night scene with the name in the sky; sections as full-width bands; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#121722,#e8edf4);--mute:light-dark(#566070,#9eabbd);--red:light-dark(#d8001a,#ff4d5e);--night:#0a1426;--soft:light-dark(#eef2f7,#152036);--line:light-dark(#d8dde5,#26324a);--blue:light-dark(#2a5ea8,#8db4ec);--frame:light-dark(#2a2f38,#4b5466);--part:light-dark(#cdd3dc,#8c97aa)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;border-bottom:1px solid #1d2a44}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:21px;text-decoration:none;margin-right:auto}
+.links{display:flex;flex-wrap:wrap;gap:0 20px}
+.links a{text-decoration:none;color:#b9c6da;font-size:16px;padding:10px 0}
+.links a:hover{color:#fff}
+.lang{display:flex;border:1px solid #fff;border-radius:6px;overflow:hidden}
+.lang button{font:inherit;font-size:15px;font-weight:600;min-width:48px;min-height:40px;border:0;background:transparent;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--night)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.045em;font-weight:800}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 14px;max-width:66ch}
+.hero{position:relative;height:clamp(480px,78svh,760px);background:var(--night);color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,20,.55) 0%,rgba(6,10,20,0) 45%,rgba(6,10,20,0) 80%,rgba(6,10,20,.35) 100%);pointer-events:none}
+.hero .txt{z-index:1}
+.hero .txt{position:relative;padding-top:clamp(36px,7vw,90px)}
+.hero p{font-size:clamp(18px,2vw,22px);color:#d3ddec;margin:14px 0 0;max-width:34ch}
+.hero .tags{margin-top:18px}
+.cta{display:inline-flex;align-items:center;min-height:46px;margin-top:22px;padding:0 20px;border-radius:6px;background:#fff;color:var(--night);font-weight:600;text-decoration:none}
+.cta:hover{background:#e6ecf5}
+.hero .tags span{border-color:#4a5c7c;color:#d3ddec}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:26px}
+.head p{margin:0;color:var(--mute)}
+.soft{background:var(--soft)}
+.path{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.path li{display:grid;grid-template-columns:minmax(8em,14em) minmax(0,1fr);gap:6px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.path .when{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.path .now{background:var(--red);color:#fff;padding:1px 7px;border-radius:3px;font-size:14px;font-weight:600;margin-left:8px;white-space:nowrap}
+.path p{color:var(--mute);margin:6px 0 0}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.focus span{border:1px solid var(--ink);border-radius:6px;padding:4px 12px;font-size:15px;font-weight:500}
+.printrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 5vw;align-items:center}
+.printer{margin:0;background:var(--soft);border-radius:12px;padding:16px 16px 10px}
+.printer svg{display:block;width:100%;height:auto}
+.printer .note{margin:6px 0 0}
+@media(max-width:860px){.printrow{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card svg{width:100%;height:130px;display:block;color:var(--ink)}
+.card p{margin:0;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:14px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--mute)}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--ink)}
+.setup div{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.setup b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.areas div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+.areas h3{margin-bottom:8px}
+.areas p{margin:0;font-size:16px;color:var(--mute)}
+@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.areas{grid-template-columns:minmax(0,1fr)}}
+.sport{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sport article{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px}
+.sport svg{width:56px;height:56px;display:block;color:var(--ink);margin-bottom:14px}
+.sport h3{margin-bottom:10px}
+.sport p{margin:0;font-size:16px}
+@media(max-width:900px){.sport{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 6vw}
+.contact{background:var(--night);color:#fff}
+.contact .split{align-items:end}
+.contact h2{margin-bottom:14px}
+.contact p{color:#c3cfe0}
+.mail{font-size:clamp(24px,3.6vw,40px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);max-width:calc(1240px + 10vw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 5vw}
+footer p{margin:0;max-width:80ch}
+
+@media(max-width:720px){.links{display:none}.split,footer{grid-template-columns:minmax(0,1fr)}.path li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Navigation">
+    <a class="brand" href="#top">SEF-Tech</a>
+    <div class="links">
+      <a href="#path" data-en="Background">Werdegang</a>
+      <a href="#eng">Engineering</a>
+      <a href="#print" data-en="3D printing">3D-Druck</a>
+      <a href="#sport">Sport</a>
+    </div>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button id="lang-de" type="button" aria-pressed="true">DE</button>
+      <button id="lang-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="bg" src="img/berge-nacht.jpg" srcset="img/berge-nacht-1200.jpg 1200w, img/berge-nacht.jpg 2400w" sizes="100vw" alt="Verschneite Berge unter einem Sternenhimmel" data-alt-en="Snow-capped mountains under a starry sky">
+    <div class="band txt" style="padding-block-end:0">
+      <div class="wrap">
+        <h1>SEF-Tech</h1>
+        <p data-en="Engineering, 3D printing and endurance sport from Switzerland.">Engineering, 3D-Druck und Ausdauersport aus der Schweiz.</p>
+        <div class="tags"><span data-en="Mechanical engineering">Maschinenbau</span><span data-en="3D printing">3D-Druck</span><span>Marathon</span><span data-en="Strength training">Krafttraining</span><span data-en="Mountains">Berge</span></div>
+        <a class="cta" href="#contact" data-en="Projects or jobs? Get in touch">Projekte oder Jobs? Kontakt aufnehmen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="path">
+    <div class="wrap">
+      <div class="head"><h2 data-en="Background">Werdegang</h2><p data-en="From the workshop floor to product development.">Von der Werkstatt in die Produktentwicklung.</p></div>
+      <ol class="path">
+        <li>
+          <div class="when"><span data-en="Studies">Studium</span><span class="now" data-en="now">aktuell</span></div>
+          <div>
+            <h3 data-en="Mechanical engineering">Maschinenbaustudium</h3>
+            <p data-en="Specialisation:">Vertiefungsrichtung:</p>
+            <div class="focus"><span>Design</span><span>Computation</span><span>Product Development</span><span>Manufacturing</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when" data-en="Apprenticeship">Lehre</div>
+          <div>
+            <h3 data-en="Polymechanic EFZ (Swiss federal certificate)">Polymechaniker EFZ</h3>
+            <p data-en="Four years of conventional and CNC machining, assembly and metrology. The foundation for everything that came after.">Vier Jahre konventionelle und CNC-Bearbeitung, Montage und Messtechnik. Die Grundlage für alles, was danach kam.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band soft" id="eng">
+    <div class="wrap">
+      <div class="head"><h2>Engineering</h2><p data-en="Design, computation, prototypes.">Konstruktion, Berechnung, Prototypen.</p></div>
+      <div class="areas">
+        <div><h3>Design</h3><p data-en="Turning requirements into concepts and clean CAD models.">Aus Anforderungen Konzepte und saubere CAD-Modelle machen.</p></div>
+        <div><h3>Computation</h3><p data-en="Simulation and calculation to decide before building.">Simulation und Berechnung, um vor dem Bauen zu entscheiden.</p></div>
+        <div><h3>Product Development</h3><p data-en="From the first idea through prototypes to a working product.">Von der ersten Idee über Prototypen zum funktionierenden Produkt.</p></div>
+        <div><h3>Manufacturing</h3><p data-en="Knowing how a part is made, from CNC machining to 3D printing.">Wissen, wie ein Teil gefertigt wird, von der CNC-Bearbeitung bis zum 3D-Druck.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="print">
+    <div class="wrap">
+      <div class="head"><h2 data-en="3D printing">3D-Druck</h2><p data-en="Practical parts in PLA, designed myself.">Praktische Teile aus PLA, selbst konstruiert.</p></div>
+      <div class="printrow">
+        <figure class="printer">
+          <svg id="printer" viewBox="0 0 600 430" role="img" aria-label="3D-Drucker von oben, druckt den Schriftzug SEF-Tech"></svg>
+          <figcaption class="note" data-en="Symbolic illustration, seen from above: the bed slides back and forth while the print head moves left and right.">Symbolbild von oben: Das Druckbett fährt vor und zurück, der Druckkopf hin und her.</figcaption>
+        </figure>
+        <div>
+          <p data-en="I print on a Bambu Lab A1 with PLA: easy to print, stiff and available in many colours. Most parts are designed in CAD and tested straight away. If it doesn't fit, the next version is printing within the hour.">Ich drucke auf einem Bambu Lab A1 mit PLA: einfach zu drucken, steif und in vielen Farben erhältlich. Die meisten Teile konstruiere ich im CAD und teste sie gleich. Passt etwas nicht, läuft die nächste Version innerhalb einer Stunde.</p>
+          <div class="setup" id="setup"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="sport">
+    <div class="wrap">
+      <div class="head"><h2>Sport</h2><p data-en="The counterweight to the workshop and the desk.">Der Ausgleich zu Werkstatt und Schreibtisch.</p></div>
+      <div class="sport">
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50C20 50 18 32 30 32S42 14 54 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="8" cy="50" r="4" fill="currentColor"/><path d="M54 16V2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M55 3H66L62 8L66 13H55Z" fill="var(--red)" transform="translate(-4 0)"/></svg>
+          <h3>Marathon</h3>
+          <p data-en="Once a year I run a marathon. The preparation gives the year a rhythm: months of long runs, intervals and patience until everything comes together on race day. For me it is less about the time on the clock than about how well head and body handle the last twelve kilometres.">Einmal im Jahr laufe ich einen Marathon. Die Vorbereitung gibt dem Jahr einen Rhythmus: Monate mit langen Läufen, Intervallen und Geduld, bis am Renntag alles zusammenkommt. Mir geht es weniger um die Zeit auf der Uhr als darum, wie gut Kopf und Körper die letzten zwölf Kilometer meistern.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32H60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="10" y="16" width="7" height="32" rx="2" fill="var(--red)"/><rect x="19" y="21" width="5" height="22" rx="2" fill="currentColor"/><rect x="47" y="16" width="7" height="32" rx="2" fill="var(--red)"/><rect x="40" y="21" width="5" height="22" rx="2" fill="currentColor"/></svg>
+          <h3 data-en="Strength training">Krafttraining</h3>
+          <p data-en="Most of my training happens with a barbell. I focus on compound lifts such as squats, deadlifts, bench press, overhead press and pull-ups: a few exercises that work many muscles at once. To me it is like good engineering: simple principles, executed cleanly, increased step by step.">Den grössten Teil meines Trainings verbringe ich mit der Langhantel. Ich setze auf Grundübungen wie Kniebeuge, Kreuzheben, Bankdrücken, Schulterdrücken und Klimmzüge: wenige Übungen, die viele Muskeln gleichzeitig fordern. Für mich ist das wie gutes Engineering: einfache Prinzipien, sauber ausgeführt, Schritt für Schritt gesteigert.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 56L24 20L34 36L42 26L60 56Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 31L24 20L29 28L25 26L21 31Z" fill="var(--red)"/><circle cx="50" cy="10" r="2" fill="currentColor"/><circle cx="58" cy="18" r="1.5" fill="currentColor"/><circle cx="40" cy="6" r="1.5" fill="currentColor"/></svg>
+          <h3 data-en="Mountaineering">Bergsport</h3>
+          <p data-en="In the Swiss mountains I find space and quiet. I like to set off early, when the sky is still full of stars and the climb starts in the light of a headlamp. Up there it is not only the summit that counts but the whole day: planning, weather, terrain and respect for the mountain.">In den Schweizer Bergen finde ich Weite und Ruhe. Am liebsten bin ich früh unterwegs, wenn der Himmel noch voller Sterne ist und der Aufstieg im Licht der Stirnlampe beginnt. Oben zählt nicht nur der Gipfel, sondern der ganze Tag: Planung, Wetter, Gelände und der Respekt vor dem Berg.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap split">
+      <div>
+        <h2 data-en="Contact">Kontakt</h2>
+        <p data-en="Feel free to get in touch for project enquiries or job opportunities. I look forward to hearing from you.">Kontaktiere mich gerne für Projektanfragen oder Jobmöglichkeiten. Ich freue mich auf deine Nachricht.</p>
+      </div>
+      <div><a class="mail" href="mailto:contact@sef-tech.com">contact@sef-tech.com</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 SEF-Tech<br><span data-en="Header photo: sierra on Unsplash">Titelbild: sierra auf Unsplash</span></span>
+  <p data-en="Privacy: this website itself collects no personal data and uses no cookies or tracking. It is hosted on GitHub Pages (GitHub Inc., USA), which stores technically necessary access data such as IP addresses. Questions: contact@sef-tech.com">Datenschutz: Diese Website erfasst selbst keine Personendaten und verwendet keine Cookies oder Tracking. Sie wird bei GitHub Pages (GitHub Inc., USA) gehostet. GitHub speichert dabei technisch notwendige Zugriffsdaten wie die IP-Adresse. Fragen: contact@sef-tech.com</p>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S='stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const CL='stroke="currentColor" stroke-width="1" stroke-dasharray="12 4 2 4" fill="none"';
+
+/* ===== content: edit here ===== */
+const setup=[["Drucker|Printer","Bambu Lab A1"],["Filament","PLA"],["Düse|Nozzle","0.4 mm"],["Slicer","Bambu Studio"]];
+/* ===== end of content ===== */
+
+let lang="de";
+try{const v=localStorage.getItem("sef-lang");if(v==="de"||v==="en")lang=v;}catch(e){}
+const T=s=>{const p=String(s).split("|");return lang==="en"&&p[1]?p[1]:p[0];};
+
+function render(){
+ document.getElementById("setup").innerHTML=setup.map(s=>`<div><b>${esc(T(s[0]))}</b>${esc(s[1])}</div>`).join("");
+}
+
+/* 3D printer seen from above: bed slides front/back, head moves left/right */
+const pr=document.getElementById("printer");
+pr.setAttribute("viewBox","0 0 600 470");
+const G=232,BASE=172,R0=116,R1=178,ROWS=22,X0=170,X1=430,FONT="system-ui,-apple-system,Segoe UI,Arial,sans-serif";
+pr.innerHTML=`<defs>
+ <clipPath id="done"><rect id="doneR" x="0" y="${R0}" width="300" height="0"/></clipPath>
+ <pattern id="ras" width="6" height="3" patternUnits="userSpaceOnUse"><rect width="6" height="1.2" fill="#000" opacity=".2"/></pattern>
+ <pattern id="pei" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#000" opacity=".08"/></pattern>
+</defs>
+<rect x="70" y="26" width="460" height="424" rx="18" fill="var(--frame)"/>
+<rect x="196" y="44" width="10" height="390" rx="3" fill="var(--part)" opacity=".6"/><rect x="394" y="44" width="10" height="390" rx="3" fill="var(--part)" opacity=".6"/>
+<rect x="420" y="418" width="88" height="22" rx="4" fill="#111821"/><rect x="426" y="423" width="34" height="12" rx="2" fill="var(--blue)"/>
+<g id="bed">
+ <rect x="0" y="0" width="300" height="300" rx="8" fill="#b8ae98"/><rect x="0" y="0" width="300" height="300" rx="8" fill="url(#pei)"/>
+ <rect x="8" y="8" width="284" height="284" rx="5" fill="none" stroke="#000" stroke-opacity=".12"/>
+ <g clip-path="url(#done)">
+  <text x="20" y="${BASE}" textLength="260" lengthAdjust="spacingAndGlyphs" font-size="70" font-weight="800" font-family="${FONT}" fill="var(--red)">SEF-Tech</text>
+  <text x="20" y="${BASE}" textLength="260" lengthAdjust="spacingAndGlyphs" font-size="70" font-weight="800" font-family="${FONT}" fill="url(#ras)">SEF-Tech</text>
+ </g>
+</g>
+<rect x="504" y="64" width="64" height="92" rx="8" fill="var(--part)"/><rect x="512" y="64" width="48" height="92" fill="var(--red)"/><rect x="512" y="64" width="48" height="92" fill="url(#ras)"/>
+<path id="fil" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>
+<rect x="58" y="${G-8}" width="484" height="16" rx="4" fill="var(--part)"/>
+<rect x="46" y="${G-24}" width="34" height="48" rx="5" fill="var(--frame)" stroke="var(--part)" stroke-width="2"/><rect x="520" y="${G-24}" width="34" height="48" rx="5" fill="var(--frame)" stroke="var(--part)" stroke-width="2"/>
+<g id="head"><rect x="-32" y="-30" width="64" height="60" rx="8" fill="var(--frame)" stroke="var(--part)" stroke-width="2"/><circle r="15" fill="none" stroke="var(--part)" stroke-width="2"/><path d="M-9 0H9M0 -9V9" stroke="var(--part)" stroke-width="2"/><circle id="glow" r="0"/></g>`;
+const bed=document.getElementById("bed"),doneR=document.getElementById("doneR"),head=document.getElementById("head"),fil=document.getElementById("fil"),glow=document.getElementById("glow");
+function pose(p,hx,on){
+ const row=R0+Math.floor(p*ROWS)/ROWS*(R1-R0);
+ doneR.setAttribute("height",(row-R0).toFixed(1));
+ bed.setAttribute("transform",`translate(150 ${(G-row).toFixed(1)})`);
+ head.setAttribute("transform",`translate(${hx.toFixed(1)} ${G})`);
+ fil.setAttribute("d",`M536 110C536 170 ${(hx+40).toFixed(0)} 150 ${hx.toFixed(0)} ${G-30}`);
+ glow.setAttribute("opacity",on?".9":"0");
+}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(still){pose(1,X1+20,false);}
+else{
+ const PRINT=9000,HOLD=2600;let t0=null,vis=true;
+ const ioPr=new IntersectionObserver(e=>{vis=e[0].isIntersecting;},{threshold:0});ioPr.observe(pr);
+ const tick=ts=>{if(t0===null)t0=ts;const t=(ts-t0)%(PRINT+HOLD);
+  if(vis){if(t<PRINT){const p=t/PRINT,ph=(ts%800)/800,tri=ph<.5?ph*2:2-ph*2;pose(p,X0+tri*(X1-X0),true);}else pose(1,X1+20,false);}
+  requestAnimationFrame(tick);};
+ pose(0,X0,false);requestAnimationFrame(tick);
+}
+
+const txt=[...document.querySelectorAll("[data-en]")];
+txt.forEach(el=>{el.dataset.de=el.textContent;});
+function setLang(l){
+ lang=l;document.documentElement.lang=l;
+ txt.forEach(el=>{el.textContent=l==="en"?el.dataset.en:el.dataset.de;});
+ document.getElementById("lang-de").setAttribute("aria-pressed",String(l==="de"));
+ document.getElementById("lang-en").setAttribute("aria-pressed",String(l==="en"));
+ const bg=document.querySelector(".hero .bg");bg.alt=l==="en"?bg.dataset.altEn:"Verschneite Berge unter einem Sternenhimmel";
+ render();
+ try{localStorage.setItem("sef-lang",l);}catch(e){}
+}
+document.getElementById("lang-de").addEventListener("click",()=>setLang("de"));
+document.getElementById("lang-en").addEventListener("click",()=>setLang("en"));
+setLang(lang);
+}
+</script>
+</body>
+</html>
