@@ -42,6 +42,8 @@ p{margin:0 0 14px;max-width:66ch}
 .hero .txt{position:relative;padding-top:clamp(36px,7vw,90px)}
 .hero p{font-size:clamp(18px,2vw,22px);color:#d3ddec;margin:14px 0 0;max-width:34ch}
 .hero .tags{margin-top:18px}
+.title{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
+.flag{flex:none;width:clamp(44px,6.5vw,92px);height:auto;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .cta{display:inline-flex;align-items:center;min-height:46px;margin-top:22px;padding:0 20px;border-radius:6px;background:#fff;color:var(--night);font-weight:600;text-decoration:none}
 .cta:hover{background:#e6ecf5}
 .hero .tags span{border-color:#4a5c7c;color:#d3ddec}
@@ -104,7 +106,7 @@ footer p{margin:0;max-width:80ch}
       <a href="#path" data-en="Background">Werdegang</a>
       <a href="#eng">Engineering</a>
       <a href="#print" data-en="3D printing">3D-Druck</a>
-      <a href="#sport">Sport</a>
+      <a href="#sport" data-en="Other">Weiteres</a>
     </div>
     <div class="lang" role="group" aria-label="Sprache / Language">
       <button id="lang-de" type="button" aria-pressed="true">DE</button>
@@ -118,7 +120,7 @@ footer p{margin:0;max-width:80ch}
     <img class="bg" src="img/berge-nacht.jpg" srcset="img/berge-nacht-1200.jpg 1200w, img/berge-nacht.jpg 2400w" sizes="100vw" alt="Verschneite Berge unter einem Sternenhimmel" data-alt-en="Snow-capped mountains under a starry sky">
     <div class="band txt" style="padding-block-end:0">
       <div class="wrap">
-        <h1>SEF-Tech</h1>
+        <div class="title"><h1>SEF-Tech</h1><svg class="flag" viewBox="0 0 32 32" role="img" aria-label="Schweizer Flagge"><rect width="32" height="32" fill="#da291c"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg></div>
         <p data-en="Engineering, 3D printing and endurance sport from Switzerland.">Engineering, 3D-Druck und Ausdauersport aus der Schweiz.</p>
         <div class="tags"><span data-en="Mechanical engineering">Maschinenbau</span><span data-en="3D printing">3D-Druck</span><span>Marathon</span><span data-en="Strength training">Krafttraining</span><span data-en="Mountains">Berge</span></div>
         <a class="cta" href="#contact" data-en="Projects or jobs? Get in touch">Projekte oder Jobs? Kontakt aufnehmen</a>
@@ -135,7 +137,7 @@ footer p{margin:0;max-width:80ch}
           <div>
             <h3 data-en="Mechanical engineering">Maschinenbaustudium</h3>
             <p data-en="Specialisation:">Vertiefungsrichtung:</p>
-            <div class="focus"><span>Design</span><span>Computation</span><span>Product Development</span><span>Manufacturing</span></div>
+            <div class="focus"><span>Design</span><span>Computation</span><span>Manufacturing</span><span>Research &amp; Development</span></div>
           </div>
         </li>
         <li>
@@ -155,8 +157,8 @@ footer p{margin:0;max-width:80ch}
       <div class="areas">
         <div><h3>Design</h3><p data-en="Turning requirements into concepts and clean CAD models.">Aus Anforderungen Konzepte und saubere CAD-Modelle machen.</p></div>
         <div><h3>Computation</h3><p data-en="Simulation and calculation to decide before building.">Simulation und Berechnung, um vor dem Bauen zu entscheiden.</p></div>
-        <div><h3>Product Development</h3><p data-en="From the first idea through prototypes to a working product.">Von der ersten Idee über Prototypen zum funktionierenden Produkt.</p></div>
         <div><h3>Manufacturing</h3><p data-en="Knowing how a part is made, from CNC machining to 3D printing.">Wissen, wie ein Teil gefertigt wird, von der CNC-Bearbeitung bis zum 3D-Druck.</p></div>
+        <div><h3>Research &amp; Development</h3><p data-en="Exploring new solutions, testing them on prototypes and developing them until they work.">Neue Lösungen erforschen, an Prototypen testen und weiterentwickeln, bis sie funktionieren.</p></div>
       </div>
     </div>
   </section>
@@ -179,17 +181,17 @@ footer p{margin:0;max-width:80ch}
 
   <section class="band soft" id="sport">
     <div class="wrap">
-      <div class="head"><h2>Sport</h2><p data-en="The counterweight to the workshop and the desk.">Der Ausgleich zu Werkstatt und Schreibtisch.</p></div>
+      <div class="head"><h2 data-en="Other">Weiteres</h2><p data-en="The counterweight to the workshop and the desk.">Der Ausgleich zu Werkstatt und Schreibtisch.</p></div>
       <div class="sport">
         <article>
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50C20 50 18 32 30 32S42 14 54 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="8" cy="50" r="4" fill="currentColor"/><path d="M54 16V2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M55 3H66L62 8L66 13H55Z" fill="var(--red)" transform="translate(-4 0)"/></svg>
-          <h3>Marathon</h3>
-          <p data-en="Once a year I run a marathon. The preparation gives the year a rhythm: months of long runs, intervals and patience until everything comes together on race day. For me it is less about the time on the clock than about how well head and body handle the last twelve kilometres.">Einmal im Jahr laufe ich einen Marathon. Die Vorbereitung gibt dem Jahr einen Rhythmus: Monate mit langen Läufen, Intervallen und Geduld, bis am Renntag alles zusammenkommt. Mir geht es weniger um die Zeit auf der Uhr als darum, wie gut Kopf und Körper die letzten zwölf Kilometer meistern.</p>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32H60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="10" y="16" width="7" height="32" rx="2" fill="var(--red)"/><rect x="19" y="21" width="5" height="22" rx="2" fill="currentColor"/><rect x="47" y="16" width="7" height="32" rx="2" fill="var(--red)"/><rect x="40" y="21" width="5" height="22" rx="2" fill="currentColor"/></svg>
+          <h3>Strength &amp; Conditioning</h3>
+          <p data-en="I train strength and conditioning regularly: compound barbell lifts such as squats, deadlifts and presses, combined with conditioning and athletic work. To me it is like good engineering: simple principles, executed cleanly, increased step by step.">Ich trainiere regelmässig Kraft und Kondition: Grundübungen mit der Langhantel wie Kniebeuge, Kreuzheben und Drücken, kombiniert mit Ausdauer- und Athletiktraining. Für mich ist das wie gutes Engineering: einfache Prinzipien, sauber ausgeführt, Schritt für Schritt gesteigert.</p>
         </article>
         <article>
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32H60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="10" y="16" width="7" height="32" rx="2" fill="var(--red)"/><rect x="19" y="21" width="5" height="22" rx="2" fill="currentColor"/><rect x="47" y="16" width="7" height="32" rx="2" fill="var(--red)"/><rect x="40" y="21" width="5" height="22" rx="2" fill="currentColor"/></svg>
-          <h3 data-en="Strength training">Krafttraining</h3>
-          <p data-en="Most of my training happens with a barbell. I focus on compound lifts such as squats, deadlifts, bench press, overhead press and pull-ups: a few exercises that work many muscles at once. To me it is like good engineering: simple principles, executed cleanly, increased step by step.">Den grössten Teil meines Trainings verbringe ich mit der Langhantel. Ich setze auf Grundübungen wie Kniebeuge, Kreuzheben, Bankdrücken, Schulterdrücken und Klimmzüge: wenige Übungen, die viele Muskeln gleichzeitig fordern. Für mich ist das wie gutes Engineering: einfache Prinzipien, sauber ausgeführt, Schritt für Schritt gesteigert.</p>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50C20 50 18 32 30 32S42 14 54 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="8" cy="50" r="4" fill="currentColor"/><path d="M54 16V2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M55 3H66L62 8L66 13H55Z" fill="var(--red)" transform="translate(-4 0)"/></svg>
+          <h3 data-en="Marathon">Marathon</h3>
+          <p data-en="As my own personal challenge, I run a full marathon every year. The preparation gives the year a rhythm, and on race day one thing counts most: getting head and body through the last kilometres.">Als meine persönliche Herausforderung laufe ich jedes Jahr einen ganzen Marathon. Die Vorbereitung gibt dem Jahr einen Rhythmus, und am Renntag zählt vor allem eines: Kopf und Körper durch die letzten Kilometer zu bringen.</p>
         </article>
         <article>
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 56L24 20L34 36L42 26L60 56Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 31L24 20L29 28L25 26L21 31Z" fill="var(--red)"/><circle cx="50" cy="10" r="2" fill="currentColor"/><circle cx="58" cy="18" r="1.5" fill="currentColor"/><circle cx="40" cy="6" r="1.5" fill="currentColor"/></svg>
