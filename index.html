@@ -42,8 +42,7 @@ p{margin:0 0 14px;max-width:66ch}
 .hero .txt{position:relative;padding-top:clamp(36px,7vw,90px)}
 .hero p{font-size:clamp(18px,2vw,22px);color:#d3ddec;margin:14px 0 0;max-width:34ch}
 .hero .tags{margin-top:18px}
-.title{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
-.flag{flex:none;width:clamp(44px,6.5vw,92px);height:auto;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.flag{position:absolute;z-index:2;top:clamp(20px,3.5vw,44px);right:max(5vw,16px);width:clamp(44px,6.5vw,92px);height:auto;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .cta{display:inline-flex;align-items:center;min-height:46px;margin-top:22px;padding:0 20px;border-radius:6px;background:#fff;color:var(--night);font-weight:600;text-decoration:none}
 .cta:hover{background:#e6ecf5}
 .hero .tags span{border-color:#4a5c7c;color:#d3ddec}
@@ -59,7 +58,7 @@ p{margin:0 0 14px;max-width:66ch}
 .focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .focus span{border:1px solid var(--ink);border-radius:6px;padding:4px 12px;font-size:15px;font-weight:500}
 .printrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 5vw;align-items:center}
-.printer{margin:0;background:var(--soft);border-radius:12px;padding:16px 16px 10px}
+.printer{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px}
 .printer svg{display:block;width:100%;height:auto}
 .printer .note{margin:6px 0 0}
 @media(max-width:860px){.printrow{grid-template-columns:minmax(0,1fr)}}
@@ -84,7 +83,7 @@ p{margin:0 0 14px;max-width:66ch}
 .sport h3{margin-bottom:10px}
 .sport p{margin:0;font-size:16px}
 @media(max-width:900px){.sport{grid-template-columns:minmax(0,1fr)}}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 6vw}
+@media(max-width:600px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 6vw}
 .contact{background:var(--night);color:#fff}
 .contact .split{align-items:end}
 .contact h2{margin-bottom:14px}
@@ -103,6 +102,7 @@ footer p{margin:0;max-width:80ch}
   <nav class="nav" aria-label="Navigation">
     <a class="brand" href="#top">SEF-Tech</a>
     <div class="links">
+      <a href="#about" data-en="About me">Über mich</a>
       <a href="#path" data-en="Background">Werdegang</a>
       <a href="#eng">Engineering</a>
       <a href="#print" data-en="3D printing">3D-Druck</a>
@@ -117,18 +117,29 @@ footer p{margin:0;max-width:80ch}
 
 <main id="top">
   <section class="hero">
+    <svg class="flag" viewBox="0 0 32 32" role="img" aria-label="Schweizer Flagge"><rect width="32" height="32" fill="#da291c"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg>
     <img class="bg" src="img/berge-nacht.jpg" srcset="img/berge-nacht-1200.jpg 1200w, img/berge-nacht.jpg 2400w" sizes="100vw" alt="Verschneite Berge unter einem Sternenhimmel" data-alt-en="Snow-capped mountains under a starry sky">
     <div class="band txt" style="padding-block-end:0">
       <div class="wrap">
-        <div class="title"><h1>SEF-Tech</h1><svg class="flag" viewBox="0 0 32 32" role="img" aria-label="Schweizer Flagge"><rect width="32" height="32" fill="#da291c"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg></div>
+        <h1>SEF-Tech</h1>
         <p data-en="Engineering, 3D printing and endurance sport from Switzerland.">Engineering, 3D-Druck und Ausdauersport aus der Schweiz.</p>
-        <div class="tags"><span data-en="Mechanical engineering">Maschinenbau</span><span data-en="3D printing">3D-Druck</span><span>Marathon</span><span data-en="Strength training">Krafttraining</span><span data-en="Mountains">Berge</span></div>
         <a class="cta" href="#contact" data-en="Projects or jobs? Get in touch">Projekte oder Jobs? Kontakt aufnehmen</a>
       </div>
     </div>
   </section>
 
-  <section class="band" id="path">
+  <section class="band" id="about">
+    <div class="wrap split">
+      <h2 data-en="About me">Über mich</h2>
+      <div>
+        <p data-en="My path into engineering started at the machine. As an apprentice, I turned and milled parts on conventional and CNC machines, where every hundredth of a millimetre counts.">Mein Weg ins Engineering begann an der Maschine. In meiner Lehre habe ich an konventionellen und CNC-Maschinen gedreht und gefräst, dort, wo jedes Hundertstel zählt.</p>
+        <p data-en="Since then I have seen manufacturing from many sides: in temporary roles at a wide range of companies, in quality control, in assembly for injection mould making, and during my internship in injection moulding and pipe extrusion.">Seither habe ich die Fertigung von vielen Seiten kennengelernt: in befristeten Einsätzen bei ganz verschiedenen Firmen, in der Qualitätskontrolle, in der Montage im Spritzgussformenbau und in meinem Praktikum mit Spritzguss und Rohrextrusion.</p>
+        <p data-en="Later I completed a bachelor’s degree in mechanical engineering. Now, in my master’s, I focus on what fascinates me most: design, computation, manufacturing, and research and development.">Später habe ich einen Bachelor in Maschinenbau abgeschlossen. Heute, im Master, vertiefe ich mich in das, was mich am meisten fasziniert: Design, Computation, Manufacturing sowie Research &amp; Development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="path">
     <div class="wrap">
       <div class="head"><h2 data-en="Background">Werdegang</h2><p data-en="From the workshop floor to product development.">Von der Werkstatt in die Produktentwicklung.</p></div>
       <ol class="path">
@@ -151,7 +162,7 @@ footer p{margin:0;max-width:80ch}
     </div>
   </section>
 
-  <section class="band soft" id="eng">
+  <section class="band" id="eng">
     <div class="wrap">
       <div class="head"><h2>Engineering</h2><p data-en="Design, computation, prototypes.">Konstruktion, Berechnung, Prototypen.</p></div>
       <div class="areas">
@@ -163,7 +174,7 @@ footer p{margin:0;max-width:80ch}
     </div>
   </section>
 
-  <section class="band" id="print">
+  <section class="band soft" id="print">
     <div class="wrap">
       <div class="head"><h2 data-en="3D printing">3D-Druck</h2><p data-en="Practical parts in PLA, designed myself.">Praktische Teile aus PLA, selbst konstruiert.</p></div>
       <div class="printrow">
@@ -179,7 +190,7 @@ footer p{margin:0;max-width:80ch}
     </div>
   </section>
 
-  <section class="band soft" id="sport">
+  <section class="band" id="sport">
     <div class="wrap">
       <div class="head"><h2 data-en="Other">Weiteres</h2><p data-en="The counterweight to the workshop and the desk.">Der Ausgleich zu Werkstatt und Schreibtisch.</p></div>
       <div class="sport">
