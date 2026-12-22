@@ -83,17 +83,18 @@ p{margin:0 0 14px;max-width:66ch}
 .sport h3{margin-bottom:10px}
 .sport p{margin:0;font-size:16px}
 @media(max-width:900px){.sport{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 6vw}
+#about h2{margin-bottom:clamp(20px,3vw,36px)}
+#about p+p{margin-top:18px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 6vw}
 .contact{background:var(--night);color:#fff}
 .contact .split{align-items:end}
 .contact h2{margin-bottom:14px}
 .contact p{color:#c3cfe0}
-.mail{font-size:clamp(24px,3.6vw,40px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
-footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);max-width:calc(1240px + 10vw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 5vw}
+.mail{font-size:clamp(26px,3.8vw,50px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+footer{padding:18px max(5vw,16px);font-size:12px;line-height:1.5;color:var(--mute);max-width:calc(1240px + 10vw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 5vw}
 footer p{margin:0;max-width:80ch}
 
 @media(max-width:720px){.links{display:none}.split,footer{grid-template-columns:minmax(0,1fr)}.path li{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -132,8 +133,8 @@ footer p{margin:0;max-width:80ch}
       <h2 data-en="About me">Über mich</h2>
       <div>
         <p data-en="My path into engineering started at the machine. As an apprentice, I turned and milled parts on conventional and CNC machines, where every hundredth of a millimetre counts.">Mein Weg ins Engineering begann an der Maschine. In meiner Lehre habe ich an konventionellen und CNC-Maschinen gedreht und gefräst, dort, wo jedes Hundertstel zählt.</p>
-        <p data-en="Since then I have seen manufacturing from many sides: in temporary roles at a wide range of companies, in quality control, in assembly for injection mould making, and during my internship in injection moulding and pipe extrusion.">Seither habe ich die Fertigung von vielen Seiten kennengelernt: in befristeten Einsätzen bei ganz verschiedenen Firmen, in der Qualitätskontrolle, in der Montage im Spritzgussformenbau und in meinem Praktikum mit Spritzguss und Rohrextrusion.</p>
-        <p data-en="Later I completed a bachelor’s degree in mechanical engineering. Now, in my master’s, I focus on what fascinates me most: design, computation, manufacturing, and research and development.">Später habe ich einen Bachelor in Maschinenbau abgeschlossen. Heute, im Master, vertiefe ich mich in das, was mich am meisten fasziniert: Design, Computation, Manufacturing sowie Research &amp; Development.</p>
+        <p data-en="Since then I have seen manufacturing from many sides: in temporary roles at a wide range of companies, in quality control, in assembly for injection mould making, and in injection moulding and pipe extrusion.">Seither habe ich die Fertigung von vielen Seiten kennengelernt: in befristeten Einsätzen bei ganz verschiedenen Firmen, in der Qualitätskontrolle, in der Montage im Spritzgussformenbau sowie mit Spritzguss und Rohrextrusion.</p>
+        <p data-en="I completed a bachelor’s degree in mechanical engineering. Now, in my master’s, I focus on what fascinates me most: design, computation, manufacturing, and research and development.">Ich habe einen Bachelor in Maschinenbau abgeschlossen. Heute, im Master, vertiefe ich mich in das, was mich am meisten fasziniert: Design, Computation, Manufacturing sowie Research &amp; Development.</p>
       </div>
     </div>
   </section>
@@ -154,7 +155,7 @@ footer p{margin:0;max-width:80ch}
           <div class="when" data-en="Apprenticeship">Lehre</div>
           <div>
             <h3 data-en="Polymechanic EFZ (Swiss federal certificate)">Polymechaniker EFZ</h3>
-            <p data-en="Four years of conventional and CNC machining, assembly and metrology. The foundation for everything that came after.">Vier Jahre konventionelle und CNC-Bearbeitung, Montage und Messtechnik. Die Grundlage für alles, was danach kam.</p>
+            <p data-en="Four years of conventional and CNC machining, assembly and pneumatics.">Vier Jahre konventionelle und CNC-Bearbeitung, Montage und Pneumatik.</p>
           </div>
         </li>
       </ol>
